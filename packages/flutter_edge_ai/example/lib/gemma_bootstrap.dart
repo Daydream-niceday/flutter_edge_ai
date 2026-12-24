@@ -9,6 +9,7 @@ import 'package:flutter_edge_ai_qdrant/flutter_edge_ai_qdrant.dart';
 import 'package:flutter_edge_ai_rag/flutter_edge_ai_rag.dart' as rag;
 import 'package:flutter_edge_ai_sqlite/flutter_edge_ai_sqlite.dart';
 import 'package:flutter_edge_ai_speech/flutter_edge_ai_speech.dart';
+import 'package:flutter_edge_ai_llama/flutter_edge_ai_llama.dart';
 
 import 'models/embedding_model.dart' show kExampleVisionTokensPerImage;
 
@@ -20,6 +21,7 @@ const kExampleInferenceEngines = <InferenceEngineProvider>[
   LiteRtLmEngine(),
   BuiltInAiEngine(),
   OnnxEngine(),
+  LlamaEngineProvider(),
 ];
 
 /// The opt-in embedding backends the example registers. Single source of
