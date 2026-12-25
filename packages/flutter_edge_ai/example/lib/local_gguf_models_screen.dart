@@ -69,7 +69,7 @@ InferenceModel? _loadedModel;
 
       final model = await FlutterEdgeAi.openModel(
         installation.spec,
-        preferredBackend: PreferredBackend.cpu,
+        preferredBackend: PreferredBackend.gpu,
       );
 
       await model.close();
