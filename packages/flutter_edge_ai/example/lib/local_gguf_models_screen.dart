@@ -97,6 +97,49 @@ InferenceModel? _loadedModel;
     }
   }
 
+  Future<void> _sendMessage() async {
+    if (_loadedModel == null || _isGenerating) return;
+
+    final prompt = _promptController.text.trim();
+    if (prompt.isEmpty) return;
+
+    setState(() {
+      _isGenerating = true;
+      _answer = '';
+    });
+
+    try {
+      _chat ??= await _loadedModel!.openChat();
+
+      await _chat!.addQuery(
+        Message.text(text: prompt, isUser: true),
+      );
+
+      await for (final response
+          in _chat!.generateChatResponseAsync()) {
+        if (response is TextResponse) {
+          if (!mounted) return;
+
+          setState(() {
+            _answer += response.token;
+          });
+        }
+      }
+    } catch (e) {
+      if (!mounted) return;
+
+      setState(() {
+        _answer = '生成失败：$e';
+      });
+    } finally {
+      if (mounted) {
+        setState(() {
+          _isGenerating = false;
+        });
+      }
+    }
+  }
+
   void _showMessage(String message) {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(content: Text(message)),
