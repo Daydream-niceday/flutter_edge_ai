@@ -116,6 +116,15 @@ class _HomeScreenState extends State<HomeScreen> {
             ),
             const SizedBox(height: 16),
 _NavigationCard(
+  key: const Key('home-local-gguf'),
+  title: 'Local GGUF Models',
+  subtitle: 'Import and manage your own GGUF models',
+  icon: Icons.folder_open,
+  color: Colors.deepPurple,
+  onTap: () => _push(const LocalGgufModelsScreen()),
+),
+const SizedBox(height: 16),
+_NavigationCard(
   title: 'Inference Models',
   subtitle: 'Browse and test all available Gemma models',
   icon: Icons.model_training,
