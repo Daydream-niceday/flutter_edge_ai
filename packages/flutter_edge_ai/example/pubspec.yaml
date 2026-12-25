@@ -48,7 +48,7 @@ dependencies:
     path: ../../flutter_edge_ai_builtin_ai
   flutter_edge_ai_onnx:
     path: ../../flutter_edge_ai_onnx
-flutter_edge_ai_llama:
+  flutter_edge_ai_llama:
     path: ../../flutter_edge_ai_llama
 
   # The following adds the Cupertino Icons font to your application.
