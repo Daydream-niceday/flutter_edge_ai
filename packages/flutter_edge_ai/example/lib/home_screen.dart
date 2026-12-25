@@ -115,6 +115,14 @@ class _HomeScreenState extends State<HomeScreen> {
               onTap: () => _push(const ModelSelectionScreen()),
             ),
             const SizedBox(height: 16),
+_NavigationCard(
+  title: 'Inference Models',
+  subtitle: 'Browse and test all available Gemma models',
+  icon: Icons.model_training,
+  color: Colors.blue,
+  onTap: () => _push(const ModelSelectionScreen()),
+),
+const SizedBox(height: 16),
             _NavigationCard(
               title: 'Translation Models',
               subtitle: 'On-device translation with TranslateGemma',
