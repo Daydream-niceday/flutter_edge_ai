@@ -60,7 +60,12 @@ class _LocalGgufModelsScreenState
             }
           })
           .install(activate: false);
+final model = await FlutterEdgeAi.openModel(
+  installation.spec,
+  preferredBackend: PreferredBackend.cpu,
+);
 
+await model.close();
       if (!mounted) return;
 
       setState(() {
