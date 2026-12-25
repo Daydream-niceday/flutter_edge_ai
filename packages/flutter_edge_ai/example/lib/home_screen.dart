@@ -13,6 +13,7 @@ import 'package:flutter_edge_ai_example/tts_models_screen.dart';
 import 'package:flutter_edge_ai_example/utils/installed_model_lookup.dart';
 import 'package:flutter_edge_ai_example/voice_setup_screen.dart';
 import 'package:material_ui/material_ui.dart';
+import 'local_gguf_models_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
