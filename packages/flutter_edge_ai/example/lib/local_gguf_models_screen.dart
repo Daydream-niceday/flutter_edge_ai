@@ -17,6 +17,11 @@ class _LocalGgufModelsScreenState
   int _progress = 0;
 
   final List<String> _importedModels = [];
+final TextEditingController _promptController =
+    TextEditingController();
+
+String _answer = '';
+bool _isGenerating = false;
 
   Future<void> _pickAndImportModel() async {
     try {
