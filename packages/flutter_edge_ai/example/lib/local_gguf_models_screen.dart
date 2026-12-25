@@ -139,6 +139,20 @@ bool _isGenerating = false;
               icon: const Icon(Icons.add),
               label: const Text('导入 GGUF 模型'),
             ),
+            const SizedBox(height: 16),
+
+            TextField(
+              controller: _promptController,
+              decoration: const InputDecoration(
+                labelText: '输入问题',
+                border: OutlineInputBorder(),
+              ),
+            ),
+
+            const SizedBox(height: 12),
+
+            if (_answer.isNotEmpty)
+              SelectableText(_answer),
             if (_isImporting) ...[
               const SizedBox(height: 24),
               LinearProgressIndicator(
