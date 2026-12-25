@@ -24,6 +24,7 @@ final TextEditingController _promptController =
 String _answer = '';
 bool _isGenerating = false;
 InferenceModel? _loadedModel;
+  InferenceChat? _chat;
 
   Future<void> _pickAndImportModel() async {
     try {
