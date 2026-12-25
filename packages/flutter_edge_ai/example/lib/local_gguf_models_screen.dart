@@ -59,7 +59,7 @@ class _LocalGgufModelsScreenState
               });
             }
           })
-          .install(activate: false);
+          .install();
 
       if (!mounted) return;
 
